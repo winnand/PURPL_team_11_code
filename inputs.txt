@@ -1,0 +1,5 @@
+Chosen Fuel: 95% Ethanol (Everclear)
+Chosen Oxidizer: GOx
+Chosen Chamber Pressure: 100 psi
+Thrust: 10 lbf
+Mix Efficiency: 0.8

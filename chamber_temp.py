@@ -12,7 +12,7 @@ def chamber_temp_calc(ox_name, fuel_name, chamber_pressure, mixture_ratio):
     return cea.get_Tcomb(chamber_pressure, mixture_ratio) * rankineToKelvin
     
 def main():
-    ox_name = "GOX"
+    ox_name = "AIR"
     fuel_name = "Ethanol"
     chamber_pressure = 100 # psi
     

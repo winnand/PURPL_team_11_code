@@ -10,6 +10,7 @@ import numpy as np
 feetToMeters = 0.3048
 psiToPa = 6894.76 # conversion factor from psi to Pascals
 seaLevelPressure = 14.7 # psi, sea level standard atmospheric pressure
+metersToFeet = 3.28084
 
 def throat_size_calc(mass_flow, chamber_pressure, thrust, ox_name, fuel_name, mix_efficiency): 
     cea = CEA_Obj(oxName = ox_name, fuelName = fuel_name)
@@ -32,8 +33,13 @@ def throat_size_calc(mass_flow, chamber_pressure, thrust, ox_name, fuel_name, mi
     
     
 def main():
-    print("Throat Diameter (m): ", throat_size_calc(7, 100, 5, "GOX", "Ethanol", 0.8))
-    
+    diameter = throat_size_calc(7, 150, 10, "GOX", "Ethanol", 0.8)
+    if(diameter > (2/12)):
+        print("Note: Throat Diameter cannot exceed 2 in")
+        print("Throat Diameter (ft): ", diameter)
+    else:
+        print("Throat Diameter (ft): ", diameter)
+
 if __name__ == "__main__":
     main()
 

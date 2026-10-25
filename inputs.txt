@@ -1,7 +1,0 @@
-Chosen Fuel: 95% Ethanol (Everclear)
-Chosen Oxidizer: GOx
-Chosen Chamber Pressure: 150 psi
-Thrust: 10 lbf
-Mix Efficiency: 0.8
-
-# https://rocketcea.readthedocs.io/en/latest/functions.html#rocketcea.cea_obj.CEA_Obj

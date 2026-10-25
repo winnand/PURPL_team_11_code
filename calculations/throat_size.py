@@ -9,7 +9,7 @@ import calculations.constants as const
 
 
 
-def throat_size_calc(mass_flow, chamber_pressure, thrust, ox_name, fuel_name, mix_efficiency): 
+def throat_size_calc(ox_name, fuel_name,mass_flow, chamber_pressure, thrust, mix_efficiency): 
     cea = CEA_Obj(oxName = ox_name, fuelName = fuel_name)
     cstar = cea.get_Cstar(Pc = chamber_pressure, MR = mass_flow) * const.feetToMeters #m/s
     
@@ -29,13 +29,13 @@ def throat_size_calc(mass_flow, chamber_pressure, thrust, ox_name, fuel_name, mi
     return throat_diameter # inches
     
     
-def main():
-    diameter = throat_size_calc(7, 150, 10, "GOX", "Ethanol", 0.8)
+def main(ox_name, fuel_name, mass_flow, chamber_pressure, thrust, mix_efficiency):
+    diameter = throat_size_calc(ox_name, fuel_name, mass_flow, chamber_pressure, thrust, mix_efficiency)
     if(diameter > (const.max_throat_diameter)):
         print("Note: Throat Diameter cannot exceed ", const.max_throat_diameter, " in")
-        print("Throat Diameter (in): ", diameter)
+        return None
     else:
-        print("Throat Diameter (in): ", diameter)
+        return diameter
 
 if __name__ == "__main__":
     main()

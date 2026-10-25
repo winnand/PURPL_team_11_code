@@ -23,7 +23,6 @@ def main(ox_list, fuel_list, chamber_pressure, desired_chamber_temperature, show
         A plot of chamber temperature vs. mixture ratio for each propellant combination.
         OF_ratios (list[float]): The OF Ratios of the desired temperature (error if not acheiveable)
     """
-    desired_chamber_temperature = const.kelvin_to_farenheit(desired_chamber_temperature)
     OF_ratios = []
     # Generate a range of mixture ratios to evaluate
     mixture_ratios = np.linspace(0, 8, 500)

@@ -5,6 +5,7 @@ max_throat_diameter = 0.2 # inches
 ambient_pressure = 14.7 # psi
 nozzle_expansion = 1 # Ratio of nozzle exit area to throat area. 1 because we have no nozzle
 
+
 ## Measurement Conversion Factors
 feetToInches = 12
 rankineToKelvin = 5/9

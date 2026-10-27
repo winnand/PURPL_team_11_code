@@ -12,9 +12,11 @@ def main():
     
     cstar = c_star_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, OF_ratio)
     
-    isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
-    #Cf = Cf_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
-    #isp = cstar * Cf
+    #isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel,
+    #                       inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    Cf = Cf_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, 
+                      inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    isp = cstar * Cf / const.G
     exit_velocity = const.G * isp * inputs.mix_efficiency
     #in/s
     mass_flow = mass_flow_calc.main(inputs.thrust, exit_velocity)

@@ -10,10 +10,12 @@ mix_efficiency = 0.8
 incompressible_flow_coefficient = 0.85
 compressible_flow_coefficient = 0.85
 ox_specific_heat_ratio = 1.4 # Gamma for the oxidizer (GOX)
-ox_density = 0.0000516 #lb/in ^3
-ox_upstream_pressure = 400 #psig
-fuel_density = 0.029046343 # lb/in ^3
-fuel_upstream_pressure = 400 # psig
+# Estimated GOX density at 20 C and 400 psig (414.7 psia), including real-gas correction.
+ox_density = 0.0013925 # lbm/in^3
+ox_upstream_pressure = 400 + const.psigTopsia #psia, int in psig
+# Estimated liquid ethanol density at 20 C and 400 psig (414.7 psia), including pressure correction.
+fuel_density = 0.0285996 # lbm/in^3
+fuel_upstream_pressure = 400 + const.psigTopsia# psia, int in psig
 show_plots = False
 
 chosen_fuel = "Ethanol" # Everclear

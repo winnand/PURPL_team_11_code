@@ -8,10 +8,12 @@ nozzle_expansion = 1 # Ratio of nozzle exit area to throat area. 1 because we ha
 
 ## Measurement Conversion Factors
 feetToInches = 12
+inchesToFeet = 1 / feetToInches
 rankineToKelvin = 5/9
 newtons_to_lbf = 0.224809 # conversion factor from Newtons to pounds-force (lbf)
-psigTopsia = ambient_pressure # conversion from psia to psig
-G = 32.1740485564 * feetToInches #acceleration due to gravity in in/s^2
+psigTopsia = ambient_pressure # add ambient pressure to convert psig to psia
+G = 32.1740485564 * feetToInches # customary-unit conversion factor gc in lbm*in/(lbf*s^2)
+poundForceToPoundMass = 32.1740485564
 
 
 def kelvin_to_farenheit(kelvin):

@@ -13,7 +13,7 @@ def main():
     isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
     cstar = c_star_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, OF_ratio)
     exit_velocity = const.G * isp
-    #ft/s
+    #in/s
     mass_flow = mass_flow_calc.main(inputs.thrust, exit_velocity)
     #lb/s
     throat_diameter = throat_size.main(mass_flow, cstar, inputs.chosen_chamber_pressure)
@@ -29,10 +29,11 @@ def main():
     ox_area = compressible_area_calc.main(ox_mass_flow_rate, inputs.ox_upstream_pressure)
     fuel_area = incompressible_area_calc.main(fuel_mass_flow_rate, inputs.fuel_upstream_pressure, inputs.chosen_chamber_pressure)
     print("OF Ratio: ", OF_ratio)
+    print("Mass Flow Rate (lbm/s): ", mass_flow)
     print("Throat Diameter (in): ", throat_diameter)
-    print("Oxidizer Mass Flow Rate (lb/s): ", ox_mass_flow_rate)
-    print("Fuel Mass Flow Rate (lb/s): ", fuel_mass_flow_rate)
-    print("Critical Pressure (psi): ", ox_critical_pressure)
+    print("Oxidizer Mass Flow Rate (lbm/s): ", ox_mass_flow_rate)
+    print("Fuel Mass Flow Rate (lbm/s): ", fuel_mass_flow_rate)
+    print("Critical Pressure (psia): ", ox_critical_pressure)
     print("Ox Flow Area (in^2): ", ox_area)
     print("Fuel Flow Area (in^2): ", fuel_area)
 

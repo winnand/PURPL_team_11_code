@@ -1,4 +1,4 @@
-# PURPL Chamber Temperature Calculator
+# PURPL OF Ratios Calculator
 # Calculates a graph of chamber temperature vs. mixture ratio for a 
 # given propellant combination and chamber pressure
 from rocketcea.cea_obj import CEA_Obj
@@ -16,8 +16,8 @@ def main(ox_list, fuel_list, chamber_pressure, desired_chamber_temperature, show
     args:
         ox_list (list[str]): a list of the oxidizers to be considered
         fuel_list (list[str]): a list of the fuels to be considered
-        chamber_pressure (float): The chamber pressure in psig.
-        desired_chamber_temperature (float): The desired chamber temperature in Kelvin.
+        chamber_pressure (float): The chamber pressure in psia.
+        desired_chamber_temperature (float): The desired chamber temperature in Fahrenheit.
         show_plots (bool): Whether to display the plots.
     returns:
         A plot of chamber temperature vs. mixture ratio for each propellant combination.
@@ -33,7 +33,7 @@ def main(ox_list, fuel_list, chamber_pressure, desired_chamber_temperature, show
             chamber_temp = []
 
             for mixture_ratio in mixture_ratios:
-                #temp in kelvin
+                #temp in F
                 chamber_temp.append(chamber_temp_calc(ox, fuel, chamber_pressure, mixture_ratio))
 
             ax[i, n].plot(mixture_ratios, chamber_temp)

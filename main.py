@@ -1,4 +1,4 @@
-from calculations import OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
+from calculations import Cf_calc, OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
 import inputs
 import calculations.constants as const
 
@@ -10,9 +10,12 @@ def main():
     # Narrow the propellant combos down to the first one for the full calculations.
     OF_ratio = OF_ratios[0]
     
-    isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
     cstar = c_star_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, OF_ratio)
-    exit_velocity = const.G * isp
+    
+    isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    #Cf = Cf_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    #isp = cstar * Cf
+    exit_velocity = const.G * isp * inputs.mix_efficiency
     #in/s
     mass_flow = mass_flow_calc.main(inputs.thrust, exit_velocity)
     #lb/s
@@ -29,6 +32,9 @@ def main():
     ox_area = compressible_area_calc.main(ox_mass_flow_rate, inputs.ox_upstream_pressure)
     fuel_area = incompressible_area_calc.main(fuel_mass_flow_rate, inputs.fuel_upstream_pressure, inputs.chosen_chamber_pressure)
     print("OF Ratio: ", OF_ratio)
+    print("C* (in/s): ", cstar)
+    print("ISP (s): ", isp)
+    print("Exit velocity (in/s): ", exit_velocity)
     print("Mass Flow Rate (lbm/s): ", mass_flow)
     print("Throat Diameter (in): ", throat_diameter)
     print("Oxidizer Mass Flow Rate (lbm/s): ", ox_mass_flow_rate)

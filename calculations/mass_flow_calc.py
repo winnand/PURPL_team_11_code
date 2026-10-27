@@ -16,5 +16,6 @@ def main(thrust, exit_velocity):
     # G is the customary-unit conversion factor gc, with units lbm*in/(lbf*s^2).
     # Multiplying thrust by G and dividing by velocity gives mass flow in lbm/s.
     mass = thrust * const.G
+    # mass is in poundals whatever the fuck that is
     mass_flow = mass / exit_velocity
     return mass_flow #lbm/s

@@ -1,0 +1,14 @@
+USER_HOME_DIR=C:\Users\aditya
+[np.float64(1.3306613226452906)]
+Calculated throat area:  0.028680152855522716  sq.in
+OF Ratio:  1.3306613226452906
+C* (in/s):  67764.92877138854
+ISP (s):  116.11624634510801
+Exit velocity (in/s):  35864.92558170633
+Mass Flow Rate (lbm/s):  0.02691268533355975
+Throat Diameter (in):  0.19109344511181073
+Oxidizer Mass Flow Rate (lbm/s):  0.015365454051146754
+Fuel Mass Flow Rate (lbm/s):  0.011547231282412997
+Critical Pressure (psia):  311.76543244412454
+Ox Flow Area (in^2):  0.0017680644571307423
+Fuel Flow Area (in^2):  0.00018283127067607644

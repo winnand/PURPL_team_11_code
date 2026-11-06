@@ -1,3 +1,5 @@
+import math
+
 from calculations import Cf_calc, OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
 import inputs
 import calculations.constants as const
@@ -41,6 +43,10 @@ def main():
     print("Critical Pressure (psia): ", ox_critical_pressure)
     print("Ox Flow Area (in^2): ", ox_area)
     print("Fuel Flow Area (in^2): ", fuel_area)
+    ox_diameter = 2 * math.sqrt(ox_area / math.pi)
+    fuel_diameter = 2 * math.sqrt(fuel_area / math.pi)    
+    print("Ox Flow Diameter (in): ", ox_diameter)
+    print("Fuel Flow Diameter (in): ", fuel_diameter)
 
 
 if __name__ == "__main__":

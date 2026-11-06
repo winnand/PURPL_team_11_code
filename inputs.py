@@ -18,10 +18,13 @@ fuel_density = 0.0285996 # lbm/in^3
 fuel_upstream_pressure = 400 + const.psigTopsia# psia, int in psig
 show_plots = False
 
-chosen_fuel = "Ethanol" # Everclear
-#chosen_fuel = [
-#    ["Ethanol", chosen_fuel_purity],
-#    ['H2O', 1 - chosen_fuel_purity]
-#]
+#chosen_fuel = "Ethanol"
+card_str = """
+fuel C2H5OH(L)  C 2 H 6 O 1  wt%=95.
+h,cal=-66370.0  t(k)=298.15  rho,g/cc=0.789
+fuel water  H 2 O 1  wt%=5.
+h,cal=-68308.0  t(k)=298.15  rho,g/cc=0.9998
+"""
+fuel_name = "Everclear"
 
 # https://rocketcea.readthedocs.io/en/latest/functions.html#rocketcea.cea_obj.CEA_Obj

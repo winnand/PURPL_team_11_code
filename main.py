@@ -1,21 +1,18 @@
 from calculations import Cf_calc, OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
 import inputs
 import calculations.constants as const
-
+from rocketcea.cea_obj import CEA_Obj, add_new_fuel
 
 
 def main():
-    OF_ratios = OF_ratios_calc.main([inputs.chosen_oxidizer], [inputs.chosen_fuel], inputs.chosen_chamber_pressure, inputs.desired_chamber_temperature, inputs.show_plots)
-    print(OF_ratios)
-    # Narrow the propellant combos down to the first one for the full calculations.
-    OF_ratio = OF_ratios[0]
+    add_new_fuel(inputs.fuel_name, inputs.card_str)
+    cea = CEA_Obj(oxName = inputs.chosen_oxidizer, fuelName = inputs.fuel_name)
+    OF_ratio = OF_ratios_calc.main(cea, inputs.chosen_chamber_pressure, inputs.desired_chamber_temperature, inputs.show_plots)
     
-    cstar = c_star_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, inputs.chosen_chamber_pressure, OF_ratio)
+    cstar = c_star_calc.main(cea, inputs.chosen_chamber_pressure, OF_ratio)
     
-    #isp = isp_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel,
-    #                       inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
-    Cf = Cf_calc.main(inputs.chosen_oxidizer, inputs.chosen_fuel, 
-                      inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    #isp = isp_calc.main(cea, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
+    Cf = Cf_calc.main(cea, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
     isp = cstar * Cf / const.G
     exit_velocity = const.G * isp * inputs.mix_efficiency
     #in/s

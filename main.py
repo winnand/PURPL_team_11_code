@@ -41,12 +41,14 @@ def main():
     print("Oxidizer Mass Flow Rate (lbm/s): ", ox_mass_flow_rate)
     print("Fuel Mass Flow Rate (lbm/s): ", fuel_mass_flow_rate)
     print("Critical Pressure (psia): ", ox_critical_pressure)
-    print("Ox Flow Area (in^2): ", ox_area)
-    print("Fuel Flow Area (in^2): ", fuel_area)
-    ox_diameter = 2 * math.sqrt(ox_area / math.pi)
-    fuel_diameter = 2 * math.sqrt(fuel_area / math.pi)    
-    print("Ox Flow Diameter (in): ", ox_diameter)
-    print("Fuel Flow Diameter (in): ", fuel_diameter)
+    print("Total Ox Flow Area (in^2): ", ox_area)
+    print("Total Fuel Flow Area (in^2): ", fuel_area)
+    print("Individual Ox Flow Area (in^2): ", ox_area/4)
+    print("Individual Fuel Flow Area (in^2): ", fuel_area/4)
+    ox_diameter = 2 * math.sqrt((ox_area/4) / math.pi)
+    fuel_diameter = 2 * math.sqrt((fuel_area/4) / math.pi)
+    print("Individual Ox Flow Diameter (in): ", ox_diameter)
+    print("Individual Fuel Flow Diameter (in): ", fuel_diameter)
 
 
 if __name__ == "__main__":

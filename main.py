@@ -49,6 +49,8 @@ def main():
     fuel_diameter = 2 * math.sqrt((fuel_area/4) / math.pi)
     print("Individual Ox Flow Diameter (in): ", ox_diameter)
     print("Individual Fuel Flow Diameter (in): ", fuel_diameter)
+    chamber_volume = inputs.lstar * (math.pi * (throat_diameter/2)**2)
+    print("Chamber Volume (in^3): ", chamber_volume)
 
 
 if __name__ == "__main__":

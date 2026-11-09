@@ -17,6 +17,7 @@ ox_upstream_pressure = 400 + const.psigTopsia #psia, int in psig
 fuel_density = 0.0285996 # lbm/in^3
 fuel_upstream_pressure = 400 + const.psigTopsia# psia, int in psig
 show_plots = False
+lstar = 100 #in, characteristic length of the combustion chamber
 
 #chosen_fuel = "Ethanol"
 card_str = """

@@ -1,8 +1,6 @@
 import calculations.constants as const
 
 thrust = 2.5 #lbf
-# TODO Implement
-# chosen_fuel_purity = 0.95 # 95% Ethanol
 chosen_oxidizer = "GOX"
 chosen_chamber_pressure = 150 + const.psigTopsia # psia, int in psig
 desired_chamber_temperature = 5000 # F

@@ -1,5 +1,4 @@
 import math
-
 from calculations import Cf_calc, OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
 import inputs
 import calculations.constants as const
@@ -43,12 +42,8 @@ def main():
     print("Critical Pressure (psia): ", ox_critical_pressure)
     print("Total Ox Flow Area (in^2): ", ox_area)
     print("Total Fuel Flow Area (in^2): ", fuel_area)
-    print("Individual Ox Flow Area (in^2): ", ox_area/4)
-    print("Individual Fuel Flow Area (in^2): ", fuel_area/4)
-    ox_diameter = 2 * math.sqrt((ox_area/4) / math.pi)
-    fuel_diameter = 2 * math.sqrt((fuel_area/4) / math.pi)
-    print("Individual Ox Flow Diameter (in): ", ox_diameter)
-    print("Individual Fuel Flow Diameter (in): ", fuel_diameter)
+    print("Total Ox Flow Diameter (in): ", 2 * math.sqrt((ox_area) / math.pi))
+    print("Total Fuel Flow Diameter (in): ", 2 * math.sqrt((fuel_area) / math.pi))
     chamber_volume = inputs.lstar * (math.pi * (throat_diameter/2)**2)
     print("Chamber Volume (in^3): ", chamber_volume)
 

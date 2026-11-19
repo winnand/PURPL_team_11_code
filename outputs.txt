@@ -1,17 +1,15 @@
-Calculated throat area:  0.02876612763251643  sq.in
+Calculated throat area:  0.016570750896395207  sq.in
 OF Ratio:  1.314629258517034
 C* (in/s):  67383.65505855421
-ISP (s):  115.11783810334194
-Exit velocity (in/s):  35556.54636330929
-Mass Flow Rate (lbm/s):  0.02714609700361702
-Throat Diameter (in):  0.19137965213318475
-Oxidizer Mass Flow Rate (lbm/s):  0.015418042973482916
-Fuel Mass Flow Rate (lbm/s):  0.011728054030134105
+ISP (s):  199.83973233104828
+Exit velocity (in/s):  61724.67121456441
+Mass Flow Rate (lbm/s):  0.015637530953170123
+Throat Diameter (in):  0.14525334876430912
+Oxidizer Mass Flow Rate (lbm/s):  0.0088815760218871
+Fuel Mass Flow Rate (lbm/s):  0.006755954931283023
 Critical Pressure (psia):  311.76543244412454
-Total Ox Flow Area (in^2):  0.0017741157332018477
-Total Fuel Flow Area (in^2):  0.00018569429921724213
-Individual Ox Flow Area (in^2):  0.0004435289333004619
-Individual Fuel Flow Area (in^2):  4.642357480431053e-05
-Individual Ox Flow Diameter (in):  0.02376380813574189
-Individual Fuel Flow Diameter (in):  0.007688194277515307
-Chamber Volume (in^3):  2.8766127632516434
+Total Ox Flow Area (in^2):  0.0010219807911521672
+Total Fuel Flow Area (in^2):  0.00010696935001189852
+Total Ox Flow Diameter (in):  0.0360725152609943
+Total Fuel Flow Diameter (in):  0.011670373023591233
+Chamber Volume (in^3):  1.6570750896395208

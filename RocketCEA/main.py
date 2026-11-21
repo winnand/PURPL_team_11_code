@@ -1,7 +1,8 @@
 import math
-from calculations import Cf_calc, OF_ratios_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc, throat_size, c_star_calc
-import inputs
-import calculations.constants as const
+from RocketCEA.calculations import Cf_calc, OF_ratios_calc, c_star_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc
+from RocketCEA.calculations import throat_size
+import RocketCEA.inputs as inputs
+import RocketCEA.calculations.constants as const
 from rocketcea.cea_obj import CEA_Obj, add_new_fuel
 
 

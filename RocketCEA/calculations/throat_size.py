@@ -3,7 +3,7 @@
 # mdot = F/v
 # v = Isp * g
 import numpy as np
-import calculations.constants as const
+import RocketCEA.calculations.constants as const
 
 
 def throat_size_calc(mass_flow, cstar, chamber_pressure):

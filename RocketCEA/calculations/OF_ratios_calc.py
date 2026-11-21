@@ -4,7 +4,7 @@
 from rocketcea.cea_obj import CEA_Obj
 import numpy as np
 import matplotlib.pyplot as plt
-import calculations.constants as const
+import RocketCEA.calculations.constants as const
 
 def chamber_temp_calc(cea, chamber_pressure, mixture_ratio):
     return const.kelvin_to_farenheit(cea.get_Tcomb(chamber_pressure, mixture_ratio) * const.rankineToKelvin)

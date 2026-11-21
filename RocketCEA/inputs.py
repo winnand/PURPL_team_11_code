@@ -1,10 +1,10 @@
-import calculations.constants as const
+import RocketCEA.calculations.constants as const
 
 thrust = 2.5 #lbf
 chosen_oxidizer = "GOX"
 chosen_chamber_pressure = 150 + const.psigTopsia # psia, int in psig
 desired_chamber_temperature = 5000 # F
-mix_efficiency = 0.8
+mix_efficiency = 0.9
 incompressible_flow_coefficient = 0.85
 compressible_flow_coefficient = 0.85
 ox_specific_heat_ratio = 1.4 # Gamma for the oxidizer (GOX)

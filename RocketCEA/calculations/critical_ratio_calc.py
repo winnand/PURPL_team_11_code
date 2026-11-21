@@ -1,5 +1,5 @@
 #Uncompressable flow only
-import calculations.constants as const
+import RocketCEA.calculations.constants as const
 
 def main(chamber_pressure, gamma):
     r_crit = ((gamma + 1)/2)**(gamma/(gamma-1))

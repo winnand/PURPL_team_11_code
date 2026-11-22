@@ -21,7 +21,7 @@ while i < 100:
     #https://drive.google.com/file/d/11-blV1ttqm3RqA0z6WsB5434S6_OeQyk/view?usp=sharing
     inlet_passage_length = inputs.inlet_passage_length_ratio * inlet_radius
     nozzle_length = inputs.nozzle_length_ratio * nozzle_radius
-    vortex_chamber_length = inputs.vortex_chamber_length_ratio * inlet_radius
+    vortex_chamber_length = inputs.vortex_chamber_length_ratio * inlet_radial_location
     vortex_chamber_radius = inlet_radial_location + inlet_radius
 
     reynolds_number = 0.637 * inputs.mass_flow_rate / (math.sqrt(inputs.inlet_count) * inlet_radius * inputs.fuel_density * inputs.fuel_kinematic_viscosity)
@@ -72,3 +72,4 @@ print("Vortex Chamber Length: {:.10f} inches".format(vortex_chamber_length_outpu
 print("Vortex Chamber Diameter: {:.10f} inches".format(vortex_chamber_diameter_output))
 print("Spray Angle: {:.10f} degrees".format(spray_angle))
 print("Reynolds Number: {:.10f}".format(reynolds_number))
+print("Inlet Tilt Angle: {:.10f}".format(inlet_tilt_angle))

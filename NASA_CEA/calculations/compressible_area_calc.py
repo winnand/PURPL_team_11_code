@@ -1,7 +1,7 @@
 
-import RocketCEA.calculations.constants as const
+import calculations.constants as const
 from math import pi, sqrt
-import RocketCEA.inputs as inputs
+import inputs as inputs
     
 def main(mass_flow, upstream_pressure):
     gamma = inputs.ox_specific_heat_ratio 

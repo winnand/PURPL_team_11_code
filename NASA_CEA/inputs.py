@@ -1,4 +1,4 @@
-import RocketCEA.calculations.constants as const
+import calculations.constants as const
 
 thrust = 2.5 #lbf
 chosen_oxidizer = "GOX"
@@ -19,9 +19,9 @@ lstar = 100 #in, characteristic length of the combustion chamber
 
 #chosen_fuel = "Ethanol"
 card_str = """
-fuel C2H5OH(L)  C 2 H 6 O 1  wt%=40.
+fuel C2H5OH(L)  C 2 H 6 O 1  wt%=95.
 h,cal=-66370.0  t(k)=298.15  rho,g/cc=0.789
-fuel water  H 2 O 1  wt%=60.
+fuel water  H 2 O 1  wt%=5.
 h,cal=-68308.0  t(k)=298.15  rho,g/cc=0.9998
 """
 fuel_name = "Everclear"

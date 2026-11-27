@@ -7,7 +7,7 @@ spray_angle = inputs.spray_angle
 
 
 #https://drive.google.com/file/d/1zv1zFL4fLteSBLGrlKLfrVfN8w39t6gd/view?usp=drive_link
-nozzle_radius = 0.475 * math.sqrt(inputs.mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
+nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
 
 i = 0
 old_nozzle_radius = 0
@@ -16,7 +16,7 @@ while i < 100:
     old_nozzle_radius = nozzle_radius
     #https://drive.google.com/file/d/15Th4TMEgsqmTZWOGD1iDmgoQ83tjZbl2/view?usp=sharing
     inlet_radial_location = inputs.inlet_radial_location_ratio * nozzle_radius
-    inlet_radius = math.sqrt((inlet_radial_location * nozzle_radius) / (inputs.inlet_count * inputs.geometric_characteristic))
+    inlet_radius = math.sqrt((inlet_radial_location * nozzle_radius) / (inputs.inlet_count * inputs.fuel_geometric_characteristic))
 
     #https://drive.google.com/file/d/11-blV1ttqm3RqA0z6WsB5434S6_OeQyk/view?usp=sharing
     inlet_passage_length = inputs.inlet_passage_length_ratio * inlet_radius
@@ -24,7 +24,7 @@ while i < 100:
     vortex_chamber_length = inputs.vortex_chamber_length_ratio * inlet_radial_location
     vortex_chamber_radius = inlet_radial_location + inlet_radius
 
-    reynolds_number = 0.637 * inputs.mass_flow_rate / (math.sqrt(inputs.inlet_count) * inlet_radius * inputs.fuel_density * inputs.fuel_kinematic_viscosity)
+    reynolds_number = 0.637 * inputs.fuel_mass_flow_rate / (math.sqrt(inputs.inlet_count) * inlet_radius * inputs.fuel_density * inputs.fuel_kinematic_viscosity)
     friction_coefficient = 0.3164 / math.pow(reynolds_number, 0.25)
 
 
@@ -45,9 +45,9 @@ while i < 100:
     hydraulic_loss_coefficient = local_loss_coefficient + friction_coefficient * inlet_passage_length / (2*inlet_radius)
 
     #https://drive.google.com/file/d/1axMdm9BitNVYakO7I1zPogw5kv6RwfG6/view?usp=sharing
-    mass_flow_coefficient = mass_flow_coefficient / math.sqrt(1 + hydraulic_loss_coefficient * math.pow(mass_flow_coefficient, 2) * math.pow(inputs.geometric_characteristic, 2) / math.pow(inputs.inlet_radial_location_ratio, 2))
+    mass_flow_coefficient = mass_flow_coefficient / math.sqrt(1 + hydraulic_loss_coefficient * math.pow(mass_flow_coefficient, 2) * math.pow(inputs.fuel_geometric_characteristic, 2) / math.pow(inputs.inlet_radial_location_ratio, 2))
 
-    nozzle_radius = 0.475 * math.sqrt(inputs.mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
+    nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
 
     geometric_characteristic_eq = (nozzle_radius * inlet_radius) / (inputs.inlet_count * math.pow(inlet_radius, 2)) 
     i = i + 1

@@ -10,10 +10,10 @@ fuel_geometric_characteristic = 1.3133 #unitless. Determined from above link
 #fuel_density = 0.02923 # lbm/in^3
 fuel_density = 810 # kg/m^3. Converted from above
 fuel_kinematic_viscosity = 0.00000175 #m^2/s. 
-inlet_count = 3 #unitless. Chosen value, range from 1-4
-inlet_radial_location_ratio = 1 #unitless. Chosen value, range from 1-3. The location of the inlet relative to the center of the injector measured in terms of the inlet radius. A value of 1 means the inlet is located at a distance from the center equal to the inlet radius. A value of 2 means the inlet is located at a distance from the center equal to twice the inlet radius, and so on.
+inlet_count = 2 #unitless. Chosen value, range from 1-4
+inlet_radial_location_ratio = 0.5447 #unitless. Chosen value
 inlet_passage_length_ratio = 6 #unitless. Chosen value, range from 3-6
-nozzle_length_ratio = 2 #unitless. Chosen value, range from 0.5-2
+nozzle_length_ratio = 3 #unitless. Chosen value, range from 0.5-2
 vortex_chamber_length_ratio = 2 #unitless. Chosen value, must be less than 2
 
 #chamber_pressure = 150 + 14.7 #psi

@@ -26,7 +26,7 @@ ox_geometric_characteristic = 1.5 #unitless, range from 0.4 to 3
 ox_degree_of_nozzle_opening = 0.75 #textbook value, range from 0.2 to 1
 ox_mass_flow_coefficient = 0.22 #textbook value
 ox_temp = 298.15 # K
-ox_inlet_count = 6
+ox_inlet_count = 4
 
 meters_to_inches = 39.3701 #conversion factor from meters to inches
 gas_constant = 259.8 # what the fuck does this mean

@@ -7,7 +7,7 @@ spray_angle = inputs.spray_angle
 
 
 #https://drive.google.com/file/d/1zv1zFL4fLteSBLGrlKLfrVfN8w39t6gd/view?usp=drive_link
-nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
+nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.fuel_pressure_drop)))
 
 i = 0
 old_nozzle_radius = 0
@@ -47,7 +47,7 @@ while i < 100:
     #https://drive.google.com/file/d/1axMdm9BitNVYakO7I1zPogw5kv6RwfG6/view?usp=sharing
     mass_flow_coefficient = mass_flow_coefficient / math.sqrt(1 + hydraulic_loss_coefficient * math.pow(mass_flow_coefficient, 2) * math.pow(inputs.fuel_geometric_characteristic, 2) / math.pow(inputs.inlet_radial_location_ratio, 2))
 
-    nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.pressure_drop)))
+    nozzle_radius = 0.475 * math.sqrt(inputs.fuel_mass_flow_rate / (mass_flow_coefficient * math.sqrt(inputs.fuel_density * inputs.fuel_pressure_drop)))
 
     geometric_characteristic_eq = (nozzle_radius * inlet_radius) / (inputs.inlet_count * math.pow(inlet_radius, 2)) 
     i = i + 1
@@ -73,5 +73,5 @@ print("Spray Angle: {:.10f} degrees".format(spray_angle))
 print("Reynolds Number: {:.10f}".format(reynolds_number))
 print("Inlet Tilt Angle: {:.10f}".format(inlet_tilt_angle))
 
-speed = math.sqrt(2 * inputs.pressure_drop / inputs.fuel_density)
+speed = math.sqrt(2 * inputs.fuel_pressure_drop / inputs.fuel_density)
 print("Speed: {:.10f} m/s".format(speed))

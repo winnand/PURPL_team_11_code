@@ -1,9 +1,9 @@
 import calculations.constants as const
 
-thrust = 2.5 #lbf
+thrust = 3.37 #lbf
 chosen_oxidizer = "GOX"
 chosen_chamber_pressure = 150 + const.psigTopsia # psia, int in psig
-desired_chamber_temperature = 5000 # F
+desired_chamber_temperature = 4000 # F
 mix_efficiency = 0.9
 incompressible_flow_coefficient = 0.85
 compressible_flow_coefficient = 0.85
@@ -13,7 +13,7 @@ ox_density = 0.0013925 # lbm/in^3
 ox_upstream_pressure = 400 + const.psigTopsia #psia, int in psig
 # Estimated liquid ethanol density at 20 C and 400 psig (414.7 psia), including pressure correction.
 fuel_density = 0.0285996 # lbm/in^3
-fuel_upstream_pressure = 400 + const.psigTopsia # psia, int in psig
+fuel_upstream_pressure = 220 + const.psigTopsia # psia, int in psig
 show_plots = False
 lstar = 100 #in, characteristic length of the combustion chamber
 

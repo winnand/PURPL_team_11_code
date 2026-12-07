@@ -40,16 +40,21 @@ def main(cea, chamber_pressure, desired_chamber_temperature, show_plots):
         
         
     OF_ratio = 0
+    selected_temp = chamber_temp[-1]
     for mixture_ratio, temp in zip(mixture_ratios, chamber_temp):
         if temp >= desired_chamber_temperature:
             OF_ratio = mixture_ratio
+            selected_temp = temp
             break      
             
     fig, ax = plt.subplots()
     ax.plot(mixture_ratios, chamber_temp)
+    ax.scatter(OF_ratio, selected_temp, color="red", zorder=3,
+               label=f"Selected O/F: {OF_ratio:.3f}")
     ax.set_title("Chamber Temperature vs. Mixture Ratio")
     ax.set_xlabel("Mixture Ratio (O/F)")
     ax.set_ylabel("Chamber Temperature (°F)")
+    ax.legend()
     if show_plots:
         plt.show()
     return OF_ratio

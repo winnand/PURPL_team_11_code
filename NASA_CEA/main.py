@@ -1,4 +1,6 @@
 import math
+import matplotlib.pyplot as plt
+import numpy as np
 from calculations import Cf_calc, OF_ratios_calc, c_star_calc, compressible_area_calc, critical_ratio_calc, incompressible_area_calc, isp_calc, mass_flow_calc
 from calculations import throat_size
 import inputs
@@ -16,6 +18,28 @@ def main():
     #isp = isp_calc.main(cea, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
     Cf = Cf_calc.main(cea, inputs.chosen_chamber_pressure, const.ambient_pressure, OF_ratio, const.nozzle_expansion)
     isp = cstar * Cf / const.G
+
+    mixture_ratios = np.linspace(0, 8, 500)
+    isp_values = [
+        cea.estimate_Ambient_Isp(
+            Pc=inputs.chosen_chamber_pressure,
+            MR=mixture_ratio,
+            eps=const.nozzle_expansion,
+            Pamb=const.ambient_pressure,
+        )[0]
+        for mixture_ratio in mixture_ratios
+    ]
+    fig, ax = plt.subplots()
+    ax.plot(mixture_ratios, isp_values)
+    ax.scatter(OF_ratio, isp, color="red", zorder=3,
+               label=f"Selected O/F: {OF_ratio:.3f}")
+    ax.set_title("Specific Impulse vs. Mixture Ratio")
+    ax.set_xlabel("Mixture Ratio (O/F)")
+    ax.set_ylabel("Specific Impulse (s)")
+    ax.legend()
+    if inputs.show_plots:
+        plt.show()
+
     exit_velocity = const.G * isp * inputs.mix_efficiency
     #in/s
     mass_flow = mass_flow_calc.main(inputs.thrust, exit_velocity)

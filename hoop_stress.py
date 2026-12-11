@@ -2,7 +2,7 @@ import math
 
 pressure = 400          # psi
 yield_strength = 30000  # psi, stainless steel 304
-inner_diameter = 1.45*2      # in
+inner_diameter = 0.5*2      # in
 safety_factor = 2
 
 a = inner_diameter / 2                      # inner radius

@@ -28,7 +28,7 @@ while i < 100:
     friction_coefficient = 0.3164 / math.pow(reynolds_number, 0.25)
 
 
-    geometric_characteristic_eq = (nozzle_radius * inlet_radial_location) / ((inputs.inlet_count * math.pow(inlet_radius, 2)) + (friction_coefficient/2) * (inlet_radial_location * (inlet_radial_location - nozzle_radius)))
+    geometric_characteristic_eq = (nozzle_radius * inlet_radial_location) / ((inputs.inlet_count * math.pow(inlet_radius, 2)) + (friction_coefficient/2) * (inlet_radial_location * max(inlet_radial_location - nozzle_radius, 0)))
 
     y = brentq(
             lambda y: geometric_characteristic_eq*y**3 + math.sqrt(2)*y**2 - math.sqrt(2),
